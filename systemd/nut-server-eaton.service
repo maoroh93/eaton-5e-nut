@@ -1,0 +1,15 @@
+[Unit]
+Description=NUT data server (upsd)
+Requires=nut-driver-eaton.service
+After=nut-driver-eaton.service
+
+[Service]
+Environment=LD_LIBRARY_PATH=/usr/local/nut/root/usr/lib64
+Type=simple
+ExecStartPre=/usr/bin/install -d -m 2775 -o root -g dialout /run/nut
+ExecStart=/usr/local/nut/root/usr/bin/upsd -F
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

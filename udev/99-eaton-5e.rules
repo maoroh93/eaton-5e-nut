@@ -1,0 +1,2 @@
+# Eaton 5E UPS (0463:ffff) - stop hid-generic reset loop, see helper script
+ACTION=="add", SUBSYSTEM=="hid", ATTRS{idVendor}=="0463", ATTRS{idProduct}=="ffff", RUN+="/usr/local/sbin/eaton-5e-unbind.sh $name"

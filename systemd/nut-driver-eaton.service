@@ -1,0 +1,17 @@
+[Unit]
+Description=NUT driver: Eaton 5E (usbhid-ups)
+Wants=network.target
+After=network.target systemd-udev-settle.service
+Before=nut-server-eaton.service
+
+[Service]
+Environment=LD_LIBRARY_PATH=/usr/local/nut/root/usr/lib64
+Type=simple
+ExecStartPre=/usr/bin/install -d -m 2775 -o root -g dialout /run/nut
+ExecStartPre=/usr/local/sbin/eaton-5e-unbind-all.sh
+ExecStart=/usr/local/nut/root/usr/libexec/nut/usbhid-ups -a ups -F -u root
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,2 @@
+# Allow dialout group (nut user) USB access to Eaton 5E
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0463", ATTRS{idProduct}=="ffff", MODE="0660", GROUP="dialout", TAG+="uaccess"

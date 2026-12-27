@@ -1,0 +1,8 @@
+[admin]
+	password = <CHANGE-ME>
+	actions = SET FSD SHUTDOWN STARTPROGRAM STOPPROGRAM
+	instcmds = ALL
+
+[monuser]
+	password = <CHANGE-ME>
+	upsmon master

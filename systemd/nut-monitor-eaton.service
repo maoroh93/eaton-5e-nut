@@ -1,0 +1,15 @@
+[Unit]
+Description=NUT client / monitor (upsmon)
+Requires=nut-server-eaton.service
+After=nut-server-eaton.service
+
+[Service]
+Environment=LD_LIBRARY_PATH=/usr/local/nut/root/usr/lib64
+Type=simple
+ExecStartPre=/usr/bin/install -d -m 2775 -o root -g dialout /run/nut
+ExecStart=/usr/local/nut/root/usr/bin/upsmon -F
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

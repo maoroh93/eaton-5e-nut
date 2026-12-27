@@ -1,0 +1,2 @@
+# Eaton 5E UPS (0463:ffff) - hand raw USB to NUT usbhid-ups, see helper script
+ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="0463", ATTRS{idProduct}=="ffff", ENV{DEVTYPE}=="usb_device", RUN+="/usr/local/sbin/eaton-5e-unbind-usbhid.sh $env{DEVPATH}"
