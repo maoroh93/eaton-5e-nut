@@ -1,5 +1,11 @@
 # Eaton 5E UPS with NUT on Bazzite (Fedora 45)
 
+> **AI disclosure:** This repository was written entirely by an AI coding
+> agent running **locally** on the author's own machine (a locally served
+> LLM, via the `pi` coding-agent harness) — no cloud AI service was used.
+> The author directed the work, tested the results on real hardware, and
+> reviewed the final configuration.
+
 Working setup for an **Eaton 5E 1500i** UPS (USB `0463:ffff`, HID) monitored
 by **Network UPS Tools 2.8.5**, including:
 
